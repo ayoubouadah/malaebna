@@ -1,204 +1,718 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ملاعبنا | حجز الملاعب</title>
-  <style>
-    :root {
-      --bg: #f4f7f5; --surface: #fff; --text: #17231c; --muted: #6b786f;
-      --green: #16834b; --green-dark: #10663a; --line: #e4ebe6;
-      --red: #c43c3c; --shadow: 0 12px 35px rgba(23, 55, 36, .08);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); }
-    header { background: linear-gradient(120deg, #0d3825, #16834b); color: white; padding: 22px max(5%, calc((100% - 1120px)/2)); }
-    .nav { display:flex; justify-content:space-between; align-items:center; gap:16px; }
-    .brand { font-size: 25px; font-weight: 800; letter-spacing: -.5px; }
-    .brand span { color:#a8f0c5; }
-    .nav small { color:#d7eee0; }
-    .hero { max-width:1120px; margin: auto; padding: 45px 0 35px; }
-    .hero h1 { font-size: clamp(28px, 5vw, 43px); margin: 0 0 12px; }
-    .hero p { color:#d9eee1; margin:0; line-height:1.8; }
-    main { max-width:1120px; margin: -5px auto 60px; padding: 0 18px; }
-    .section-title { display:flex; justify-content:space-between; align-items:end; gap:12px; margin:28px 0 16px; }
-    h2 { margin:0; font-size:22px; }
-    .sub { color:var(--muted); font-size:13px; margin-top:6px; }
-    .pitches { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .pitch { background:var(--surface); border:1px solid var(--line); border-radius:17px; overflow:hidden; box-shadow:var(--shadow); }
-    .pitch-art { height:118px; background: repeating-linear-gradient(90deg,#197b48 0,#197b48 42px,#218b53 42px,#218b53 84px); position:relative; display:grid; place-items:center; }
-    .pitch-art:before { content:""; width:70%; height:65%; border:2px solid rgba(255,255,255,.7); border-radius:5px; position:absolute; }
-    .pitch-art:after { content:""; width:2px; height:65%; background:rgba(255,255,255,.7); position:absolute; }
-    .ball { font-size:37px; z-index:1; filter:drop-shadow(0 2px 2px #145b36); }
-    .pitch-info { padding:16px; }
-    .pitch-info h3 { margin:0 0 7px; font-size:18px; }
-    .pitch-info p { margin:0; color:var(--muted); font-size:13px; }
-    .price { color:var(--green-dark); font-weight:800; margin-top:12px; }
-    .booking-layout { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
-    .panel { background:var(--surface); border:1px solid var(--line); border-radius:17px; padding:22px; box-shadow:var(--shadow); }
-    label { display:block; font-size:13px; font-weight:700; margin:0 0 8px; }
-    input, select { width:100%; border:1px solid #dce5de; border-radius:10px; padding:12px; font:inherit; color:var(--text); background:white; outline:none; }
-    input:focus, select:focus { border-color:var(--green); box-shadow:0 0 0 3px #16834b18; }
-    .field { margin-bottom:16px; }
-    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
-    button { border:0; border-radius:10px; padding:13px 18px; font:inherit; font-weight:700; cursor:pointer; transition:.18s; }
-    .primary { background:var(--green); color:white; width:100%; }
-    .primary:hover { background:var(--green-dark); transform:translateY(-1px); }
-    .hint { font-size:12px; color:var(--muted); line-height:1.7; margin:12px 0 0; }
-    .booking-list { display:flex; flex-direction:column; gap:10px; margin-top:17px; }
-    .booking { border:1px solid var(--line); border-radius:12px; padding:13px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    .booking strong { display:block; font-size:14px; margin-bottom:5px; }
-    .booking small { color:var(--muted); line-height:1.7; }
-    .cancel { background:#fff0f0; color:var(--red); padding:9px 11px; font-size:12px; white-space:nowrap; }
-    .empty { text-align:center; color:var(--muted); padding:30px 10px; border:1px dashed #d8e2da; border-radius:12px; font-size:14px; }
-    .notice { display:none; border-radius:10px; padding:12px; margin-bottom:15px; font-size:13px; line-height:1.6; }
-    .notice.success { display:block; background:#eaf7ef; color:#12643a; }
-    .notice.error { display:block; background:#fff0f0; color:#a52c2c; }
-    footer { text-align:center; color:var(--muted); padding:20px; font-size:12px; }
-    @media(max-width:760px) { .pitches {grid-template-columns:1fr;} .booking-layout {grid-template-columns:1fr;} .hero {padding:34px 0 28px;} .section-title {align-items:start; flex-direction:column;} }
-    @media(max-width:420px) { .form-grid {grid-template-columns:1fr;} .panel {padding:17px;} }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر الكريدي الذكي</title>
+<meta name="theme-color" content="#0b6b4a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📒</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4f2;--card:#fff;--ink:#11261f;--mut:#5b6e68;--line:#d8e1dd;--acc:#0b6b4a;--onacc:#fff;--warn:#b7791f;--bad:#c8102e;--ok:#0b6b4a;--soft:#e6efeb;--gold:#d9a93a;--h1:#0b6b4a;--h2:#073b2b;--sh:0 6px 20px rgba(7,59,43,.10)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1412;--card:#15201d;--ink:#e6efec;--mut:#9bb0aa;--line:#273733;--acc:#4fc29a;--onacc:#082018;--warn:#e3a23b;--bad:#ff6b7d;--ok:#4fc29a;--soft:#1c2b27;--h1:#0a4f38;--h2:#06261c;--sh:0 6px 20px rgba(0,0,0,.35)}}
+:root[data-theme=dark]{--bg:#0c1412;--card:#15201d;--ink:#e6efec;--mut:#9bb0aa;--line:#273733;--acc:#4fc29a;--onacc:#082018;--warn:#e3a23b;--bad:#ff6b7d;--ok:#4fc29a;--soft:#1c2b27;--h1:#0a4f38;--h2:#06261c;--sh:0 6px 20px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.hero{background:linear-gradient(160deg,var(--h1),var(--h2));color:#fff;padding:12px 0 70px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hero::before,.authbg::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='1.3'%3E%3Crect x='12' y='12' width='32' height='32'/%3E%3Crect x='12' y='12' width='32' height='32' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero .wrap{position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--gold);color:#3a2a00;display:grid;place-items:center;font-size:1.3rem}
+.ctl{display:flex;gap:6px;align-items:center}
+.lsw{display:inline-flex;background:rgba(255,255,255,.14);border-radius:99px;padding:3px}
+.lsw button{border:none;background:none;color:inherit;min-height:34px;padding:0 10px;border-radius:99px;font-weight:700;font-size:.85rem}
+.lsw button[aria-pressed=true]{background:#fff;color:#073b2b}
+.ib{width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:1.05rem}
+.greet{margin:18px 0 0;opacity:.85}
+.total{font-size:2.6rem;font-weight:800;line-height:1.25}
+.pill{display:inline-block;margin-top:4px;padding:2px 14px;border-radius:99px;border:1.5px solid var(--gold);color:#f4dc9b;background:none;font-weight:700;font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-46px;position:relative}
+.st{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:var(--sh)}
+.st b{display:block;font-size:1.05rem;line-height:1.3}
+.st span{font-size:.8rem;color:var(--mut);display:block;line-height:1.3;margin-top:2px}
+.alert{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--soft);border-inline-start:6px solid var(--warn);font-weight:700}
+.bar{display:flex;gap:8px;margin:16px 0 8px}
+.bar input{flex:1;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px}
+.btn{min-height:50px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.d{color:var(--bad);border-color:var(--bad)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:.92rem}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.list{display:grid;gap:10px;margin-top:6px}
+.cust{width:100%;text-align:start;background:var(--card);border:none;box-shadow:var(--sh);border-inline-start:7px solid var(--ok);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.cust.late{border-inline-start-color:var(--warn)}.cust.over{border-inline-start-color:var(--bad)}.cust.paid{border-inline-start-color:var(--line)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--acc)}
+.cust.late .av{color:var(--warn)}.cust.over .av{color:var(--bad)}
+.cb{flex:1;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nm{font-weight:800;font-size:1.05rem}
+.bal{font-weight:800;font-size:1.08rem;white-space:nowrap}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;padding:0 10px;border-radius:99px;background:var(--soft);margin-inline-end:4px}
+.tag.w{color:var(--warn)}.tag.b{color:var(--bad)}.tag.g{color:var(--ok)}
+.meter{height:6px;border-radius:9px;background:var(--soft);margin-top:7px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}.meter i.hi{background:var(--bad)}
+.mut{color:var(--mut);font-size:.86rem}
+.empty{text-align:center;padding:26px 12px;color:var(--mut);border:2px dashed var(--line);border-radius:16px}
+.empty .btn{margin-top:10px}
+.tools{margin:22px 0 0;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:14px}
+.tools h2{margin:0 0 10px;font-size:1rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.note{margin:16px 0 30px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:.88rem;color:var(--mut);text-align:center}
+dialog{width:min(560px,94vw);max-height:92vh;overflow:auto;border:none;border-radius:20px;background:var(--card);color:var(--ink);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:0 0 10px}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:.93rem}
+.f{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px}
+textarea.f{min-height:84px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts .btn{flex:1;min-width:110px}
+.seg{display:flex;gap:8px}.seg button{flex:1}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tx{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tx.pay b{color:var(--ok)}.tx.debt b{color:var(--bad)}
+.x{border:none;background:none;color:var(--mut);font-size:1.2rem;min-width:36px}
+.msg{white-space:pre-wrap;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:12px;font-size:.95rem}
+.pl{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}.pl.on{border-color:var(--acc)}
+.pl ul{margin:6px 0 10px;padding-inline-start:20px}
+.dlsw{display:flex;gap:6px;margin-bottom:8px}.dlsw .chip{flex:1;min-height:38px;padding:0 8px;font-size:.85rem}
+#auth{min-height:100vh;display:grid;place-items:center;padding:16px;position:relative}
+.authbg{position:fixed;inset:0;background:linear-gradient(160deg,var(--h1),var(--h2))}
+.authbg::before{position:absolute}
+.acard{position:relative;width:min(440px,100%);background:var(--card);border-radius:24px;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.acard .head{text-align:center;margin-bottom:12px}
+.acard .logo{margin:0 auto 6px;width:54px;height:54px;font-size:1.8rem}
+.acard h1{margin:0;font-size:1.4rem}
+.acard .lsw{background:var(--soft);display:flex;justify-content:center;margin:0 auto 12px;width:max-content}
+.acard .lsw button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+.tabs{display:flex;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:6px}
+.tabs button{flex:1;min-height:44px;border:none;background:none;border-radius:11px;font-weight:800}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:var(--sh)}
+.err{color:var(--bad);font-weight:700;min-height:1.5em;margin:8px 0 0;font-size:.92rem}
+.err.okm{color:var(--ok)}
+.lnk{background:none;border:none;color:var(--acc);font-weight:700;padding:8px 0;text-decoration:underline}
+.anote{font-size:.8rem;color:var(--mut);margin:10px 0 0;text-align:center}
+#toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+#toast.show{opacity:1}
+@media(max-width:430px){.total{font-size:2.2rem}.stats{gap:6px}.st{padding:8px 9px}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabs button{font-size:.92rem;padding:0 4px}
+</style>
 </head>
 <body>
-<header>
-  <div class="nav">
-    <div class="brand">ملاعب<span>نا</span></div>
-    <small>احجز ملعبك بسهولة ⚽</small>
+
+<!-- ===== شاشة الدخول / التسجيل ===== -->
+<main id="auth" hidden>
+  <div class="authbg"></div>
+  <div class="acard">
+    <div class="head"><div class="logo">📒</div><h1 data-i="app"></h1><div class="mut" data-i="tag"></div></div>
+    <div class="lsw" data-lsw></div>
+    <div class="alert" id="netWarn" hidden data-i="offline"></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabL" aria-selected="true" onclick="authTab('L')" data-i="tabE"></button>
+      <button role="tab" id="tabP" aria-selected="false" onclick="authTab('P')" data-i="tabP"></button>
+      <button role="tab" id="tabR" aria-selected="false" onclick="authTab('R')" data-i="rg_t"></button>
+    </div>
+    <form id="fL" onsubmit="doLogin();return false" novalidate>
+      <label data-i="emailL"></label><input class="f" id="lId" type="email" autocomplete="username" inputmode="email" placeholder="name@example.com">
+      <label data-i="pass"></label><input class="f" id="lPass" type="password" autocomplete="current-password">
+      <div class="err" id="lErr" role="alert"></div>
+      <button class="btn p" style="width:100%" type="submit" data-i="enter"></button>
+      <button class="lnk" type="button" onclick="openReset()" data-i="forgot"></button>
+    </form>
+    <form id="fP" onsubmit="phoneGo();return false" novalidate hidden>
+      <div id="pS1">
+        <label data-i="phoneL"></label><input class="f" id="pNum" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="0555 12 34 56">
+        <p class="mut" style="margin:6px 0 0;font-size:.82rem" data-i="phnote"></p>
+        <div class="err" id="pErr" role="alert"></div>
+        <button class="btn p" style="width:100%" type="submit" data-i="sendc"></button>
+      </div>
+      <div id="pS2" hidden>
+        <p class="mut" style="margin:0"><span data-i="codesent"></span> <bdi dir="ltr" id="pSent"></bdi></p>
+        <label data-i="codel"></label><input class="f" id="pCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" placeholder="••••••">
+        <button class="btn p" style="width:100%;margin-top:10px" type="submit" data-i="verifyb"></button>
+        <button class="lnk" type="button" onclick="backPhone()" data-i="chnum"></button>
+      </div>
+    </form>
+    <form id="fR" onsubmit="doReg();return false" novalidate hidden>
+      <label data-i="fname"></label><input class="f" id="rName" autocomplete="name">
+      <label data-i="shop"></label><input class="f" id="rShop">
+      <label data-i="phoneo"></label><input class="f" id="rPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0555 12 34 56">
+      <label data-i="emailR"></label><input class="f" id="rEmail" type="email" autocomplete="email" placeholder="name@example.com">
+      <label data-i="pass"></label><input class="f" id="rPass" type="password" autocomplete="new-password">
+      <label data-i="pass2"></label><input class="f" id="rPass2" type="password" autocomplete="new-password">
+      <div class="err" id="rErr" role="alert"></div>
+      <button class="btn p" style="width:100%" type="submit" data-i="mkacc"></button>
+    </form>
+    <div id="rc"></div>
+    <p class="anote" data-i="anote"></p>
   </div>
-  <div class="hero">
-    <h1>الملعب الذي تريده،<br>في الوقت الذي يناسبك.</h1>
-    <p>اختر أحد ملاعبنا الثلاثة، حدّد التاريخ والوقت، وأكّد حجزك خلال ثوانٍ.</p>
+</main>
+
+<!-- ===== التطبيق ===== -->
+<div id="app" hidden>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="logo">📒</div><span data-i="app"></span></div>
+      <div class="ctl">
+        <div class="lsw" data-lsw></div>
+        <button class="ib" onclick="toggleTheme()" data-a="theme">🌓</button>
+        <button class="ib" id="avBtn" onclick="openAcct()" data-a="acct"></button>
+      </div>
+    </div>
+    <p class="greet" id="greet"></p>
+    <div class="mut" style="color:#cfe6dc" data-i="total"></div>
+    <div class="total" id="sTotal"></div>
+    <button class="pill" id="planPill" onclick="openPlans()"></button>
   </div>
 </header>
-
-<main>
-  <div class="section-title">
-    <div><h2>ملاعبنا</h2><div class="sub">ثلاثة ملاعب جاهزة لاستقبالكم</div></div>
+<div class="wrap">
+  <section class="stats">
+    <div class="st"><b id="sCount"></b><span data-i="debtors"></span></div>
+    <div class="st"><b id="sWeek"></b><span data-i="week"></span></div>
+    <div class="st"><b id="sLiq"></b><span><span data-i="liq"></span> • <small data-i="liqn"></small></span></div>
+  </section>
+  <div class="alert" id="alertBox" hidden></div>
+  <div class="bar">
+    <input id="q" type="search" data-p="search" oninput="q=this.value;render()">
+    <button class="btn p" onclick="openCust()" data-i="add"></button>
   </div>
-  <section class="pitches" aria-label="الملاعب">
-    <article class="pitch"><div class="pitch-art"><span class="ball">⚽</span></div><div class="pitch-info"><h3>الملعب الأول</h3><p>عشب اصطناعي • إنارة ليلية</p><div class="price">2000 دج / الساعة</div></div></article>
-    <article class="pitch"><div class="pitch-art"><span class="ball">⚽</span></div><div class="pitch-info"><h3>الملعب الثاني</h3><p>عشب اصطناعي • مساحة واسعة</p><div class="price">2500 دج / الساعة</div></div></article>
-    <article class="pitch"><div class="pitch-art"><span class="ball">⚽</span></div><div class="pitch-info"><h3>الملعب الثالث</h3><p>عشب اصطناعي • مرافق مريحة</p><div class="price">3000 دج / الساعة</div></div></article>
-  </section>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="list"></div>
 
-  <div class="section-title"><div><h2>احجز موعدك</h2><div class="sub">املأ المعلومات التالية لإضافة حجز جديد</div></div></div>
-  <section class="booking-layout">
-    <form class="panel" id="booking-form">
-      <div id="notice" class="notice" role="status"></div>
-      <div class="field"><label for="customer">الاسم الكامل</label><input id="customer" type="text" placeholder="اكتب اسمك" maxlength="60" required></div>
-      <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" type="tel" placeholder="مثال: 0550123456" maxlength="20" required></div>
-      <div class="field"><label for="pitch">اختر الملعب</label><select id="pitch" required><option value="1">الملعب الأول — 2000 دج / ساعة</option><option value="2">الملعب الثاني — 2500 دج / ساعة</option><option value="3">الملعب الثالث — 3000 دج / ساعة</option></select></div>
-      <div class="form-grid">
-        <div class="field"><label for="date">تاريخ الحجز</label><input id="date" type="date" required></div>
-        <div class="field"><label for="time">وقت البداية</label><select id="time" required></select></div>
-      </div>
-      <button class="primary" type="submit">تأكيد الحجز</button>
-      <p class="hint">مدة الحجز ساعة واحدة. لا يمكن حجز الملعب نفسه في الوقت ذاته مرتين. هذا نموذج تجريبي يحفظ الحجوزات على هذا الجهاز فقط.</p>
-    </form>
-
-    <div class="panel">
-      <h2>الحجوزات الحالية</h2>
-      <div class="sub">ستظهر هنا الحجوزات المسجلة على هذا الجهاز.</div>
-      <div class="booking-list" id="booking-list"></div>
+  <section class="tools">
+    <h2 data-i="tools"></h2>
+    <div class="btns">
+      <button class="btn sm" onclick="exportJSON()" data-i="b_json"></button>
+      <button class="btn sm" onclick="$('#imp').click()" data-i="b_imp"></button>
+      <button class="btn sm" onclick="exportCSV()" data-i="b_csv"></button>
+      <button class="btn sm" onclick="weekly()" data-i="b_wk"></button>
+      <button class="btn sm d" onclick="wipe()" data-i="b_wipe"></button>
     </div>
+    <input type="file" id="imp" accept="application/json,.json" hidden onchange="importJSON(this)">
   </section>
-</main>
-<footer>© 2026 ملاعبنا — نظام حجز تجريبي للملاعب</footer>
+  <p class="note" data-i="disc"></p>
+</div>
+</div>
 
+<dialog id="dCust">
+  <h3 data-i="newc"></h3>
+  <label data-i="name"></label><input class="f" id="cName" autocomplete="off">
+  <label data-i="phoneo"></label><input class="f" id="cPhone" inputmode="tel" placeholder="0555 12 34 56">
+  <label data-i="limit"></label><input class="f" id="cLimit" inputmode="numeric" placeholder="30000">
+  <label data-i="noteo"></label><textarea class="f" id="cNote" data-p="notep"></textarea>
+  <div class="acts"><button class="btn p" onclick="saveCust()" data-i="savec"></button><button class="btn" onclick="$('#dCust').close()" data-i="cancel"></button></div>
+</dialog>
+
+<dialog id="dTx">
+  <h3 id="txTitle"></h3>
+  <div class="seg"><button class="btn" id="tDebt" onclick="setType('debt')" data-i="b_debt"></button><button class="btn" id="tPay" onclick="setType('pay')" data-i="b_pay"></button></div>
+  <label data-i="amt"></label><input class="f" id="xAmt" inputmode="numeric">
+  <label data-i="date"></label><input class="f" id="xDate" type="date">
+  <label data-i="desc"></label><input class="f" id="xDesc">
+  <div class="qk" id="qk"></div>
+  <div class="acts"><button class="btn p" onclick="saveTx()" data-i="save"></button><button class="btn" onclick="$('#dTx').close()" data-i="cancel"></button></div>
+</dialog>
+
+<dialog id="dReset">
+  <h3 data-i="rs_t"></h3><p class="mut" data-i="rs_h"></p>
+  <label data-i="emailR"></label><input class="f" id="sEmail" type="email" autocomplete="email">
+  <div class="err" id="sErr" role="alert"></div>
+  <div class="acts"><button class="btn p" onclick="doReset()" data-i="rs_btn"></button><button class="btn" onclick="$('#dReset').close()" data-i="cancel"></button></div>
+</dialog>
+<dialog id="dProf">
+  <h3 data-i="pf_t"></h3>
+  <label data-i="fname"></label><input class="f" id="pfName" autocomplete="name">
+  <label data-i="shop"></label><input class="f" id="pfShop">
+  <div class="err" id="pfErr" role="alert"></div>
+  <div class="acts"><button class="btn p" onclick="saveProf()" data-i="save"></button></div>
+</dialog>
+
+<dialog id="dDet"></dialog>
+<dialog id="dTxt"></dialog>
+<dialog id="dPlan"></dialog>
+<dialog id="dAcct"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-  const prices = { "1": 2000, "2": 2500, "3": 3000 };
-  const form = document.querySelector("#booking-form");
-  const dateInput = document.querySelector("#date");
-  const timeSelect = document.querySelector("#time");
-  const notice = document.querySelector("#notice");
-  const list = document.querySelector("#booking-list");
-  const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
-  dateInput.min = localToday;
-  dateInput.value = localToday;
+const $=s=>document.querySelector(s);
+const LG=['ar','fr','en'],LN=['العربية','Français','English'];
+const T={
+app:['دفتر الكريدي الذكي','Carnet Crédit Intelligent','Smart Credit Ledger'],
+tag:['سجّل ديونك بهدوء وبكرامة','Suivez vos créances sereinement','Track credit calmly and politely'],
+hello:['مرحباً، {0}','Bonjour, {0}','Hello, {0}'],
+total:['إجمالي الديون المستحقة','Total des créances dues','Total outstanding debts'],
+debtors:['زبائن مدينون','Clients débiteurs','Debtor customers'],
+week:['دفعات هذا الأسبوع','Paiements cette semaine','Payments this week'],
+liq:['السيولة المتوقعة','Trésorerie prévue','Expected cash'],
+liqn:['خلال 30 يوماً','sous 30 j','in 30 days'],
+alert_:['تنبيه: ','Alerte : ','Alert: '],
+nlate:['{0} زبون متأخر عن السداد','{0} client(s) en retard','{0} customer(s) overdue'],
+nover:['{0} تجاوز حد الائتمان','{0} au-delà du plafond','{0} over credit limit'],
+search:['ابحث بالاسم أو الهاتف…','Rechercher nom ou téléphone…','Search name or phone…'],
+add:['+ زبون','+ Client','+ Customer'],
+f_all:['الكل','Tous','All'],f_late:['متأخر','En retard','Overdue'],f_part:['جزئي','Partiel','Partial'],f_paid:['مسدد','Soldé','Paid'],
+none:['لا نتائج مطابقة.','Aucun résultat.','No matches.'],
+empty:['دفترك فارغ. اضغط «+ زبون» لتسجيل أول زبون.','Carnet vide. Appuyez sur « + Client ».','Your ledger is empty. Tap “+ Customer”.'],
+demobtn:['تحميل بيانات تجريبية','Charger des données de démo','Load demo data'],
+lastpay:['آخر دفعة: ','Dernier paiement : ','Last payment: '],
+nopay:['لا دفعات بعد','Aucun paiement','No payments yet'],
+overl:['تجاوز الحد','Plafond dépassé','Over limit'],
+idle:['{0} يوماً بلا دفعة','{0} j sans paiement','{0} days idle'],
+plan_free:['النسخة المجانية ({0}/{1})','Version gratuite ({0}/{1})','Free plan ({0}/{1})'],
+plan_pro:['⭐ النسخة الاحترافية','⭐ Version Pro','⭐ Pro plan'],
+newc:['زبون جديد','Nouveau client','New customer'],
+name:['الاسم *','Nom *','Name *'],
+phoneo:['رقم الهاتف (اختياري)','Téléphone (facultatif)','Phone (optional)'],
+limit:['حد ائتمان مقترح (دج)','Plafond de crédit suggéré (DA)','Suggested credit limit (DZD)'],
+noteo:['ملاحظة (اختياري)','Note (facultatif)','Note (optional)'],
+notep:['مثال: يدفع آخر الشهر','Ex. : paie en fin de mois','e.g. pays at month end'],
+savec:['حفظ الزبون','Enregistrer le client','Save customer'],
+cancel:['إلغاء','Annuler','Cancel'],close:['إغلاق','Fermer','Close'],back:['رجوع','Retour','Back'],
+added:['تمت إضافة {0}','{0} ajouté','{0} added'],
+needname:['أدخل اسم الزبون','Saisissez le nom','Enter a name'],
+limitreach:['وصلت حد النسخة المجانية ({0} زبوناً)','Limite de la version gratuite atteinte ({0} clients)','Free plan limit reached ({0} customers)'],
+delc:['حذف الزبون','Supprimer le client','Delete customer'],
+delcq:['حذف «{0}» وكل عملياته نهائياً؟','Supprimer « {0} » et ses opérations définitivement ?','Delete “{0}” and all its records permanently?'],
+deleted:['تم الحذف','Supprimé','Deleted'],
+bal:['الرصيد المتبقي','Solde restant','Remaining balance'],
+nolim:['بلا حد محدد','Sans plafond','No limit set'],
+limitis:['الحد المقترح: {0}','Plafond : {0}','Limit: {0}'],
+newdebt:['+ دين جديد','+ Nouvelle dette','+ New debt'],newpay:['+ دفعة','+ Paiement','+ Payment'],
+share:['✉ كشف حساب للمشاركة','✉ Relevé à partager','✉ Share statement'],
+hist:['سجل العمليات','Historique','History'],
+nohist:['لا عمليات بعد.','Aucune opération.','No records yet.'],
+nodesc:['بدون وصف','Sans description','No description'],
+debt:['دين','Dette','Debt'],pay:['دفعة','Paiement','Payment'],
+t_debt:['تسجيل دين جديد','Enregistrer une dette','Record a new debt'],
+t_pay:['تسجيل دفعة مسددة','Enregistrer un paiement','Record a payment'],
+b_debt:['دين جديد','Nouvelle dette','New debt'],b_pay:['دفعة مسددة','Paiement reçu','Payment received'],
+amt:['المبلغ *','Montant *','Amount *'],date:['التاريخ','Date','Date'],desc:['الوصف','Description','Description'],
+save:['تسجيل','Enregistrer','Save'],
+e_amt:['أدخل مبلغاً صحيحاً','Montant invalide','Enter a valid amount'],
+s_debt:['سُجّل الدين','Dette enregistrée','Debt recorded'],s_pay:['سُجّلت الدفعة','Paiement enregistré','Payment recorded'],
+delq:['حذف هذه العملية؟','Supprimer cette opération ?','Delete this record?'],
+sh_t:['كشف حساب للمشاركة','Relevé à partager','Statement to share'],
+sh_n:['لا يتضمن الهاتف ولا الملاحظات ولا حد الائتمان ولا بيانات زبائن آخرين.','Sans téléphone, notes, plafond ni données d’autres clients.','Excludes phone, notes, limit and other customers’ data.'],
+copy:['نسخ النص','Copier le texte','Copy text'],copied:['تم النسخ','Copié','Copied'],
+copyman:['حدّد النص وانسخه يدوياً','Sélectionnez et copiez manuellement','Select and copy manually'],
+wa:['إرسال عبر واتساب','Envoyer via WhatsApp','Send via WhatsApp'],
+msg:['السلام عليكم {0}،\nتحية طيبة، هذا كشف حسابكم لدينا للتذكير الودّي:\n\n• الرصيد المتبقي: {1}\n• آخر دفعة: {2}\n\nنرجو تسوية ما يناسبكم في الوقت الذي يريحكم. شكراً على ثقتكم وتعاملكم الكريم 🌿{3}',
+ 'Bonjour {0},\nVoici votre relevé de compte, en simple rappel amical :\n\n• Solde restant : {1}\n• Dernier paiement : {2}\n\nMerci de régler ce qui vous convient, quand cela vous arrange. Merci de votre confiance 🌿{3}',
+ 'Hello {0},\nHere is your account statement, as a friendly reminder:\n\n• Remaining balance: {1}\n• Last payment: {2}\n\nPlease settle whatever suits you, whenever it is convenient. Thank you for your trust 🌿{3}'],
+m_nolast:['لا توجد دفعات مسجلة بعد','Aucun paiement enregistré','No payments recorded yet'],
+m_on:['بتاريخ','le','on'],
+pl_t:['نموذج الربح (تجريبي)','Modèle économique (démo)','Pricing model (demo)'],
+p_free:['النسخة المجانية','Version gratuite','Free plan'],p_pro:['النسخة الاحترافية','Version Pro','Pro plan'],
+p_f1:['حتى {0} زبوناً','Jusqu’à {0} clients','Up to {0} customers'],
+p_f2:['كل المزايا الأساسية والنسخة الاحتياطية JSON','Fonctions de base + sauvegarde JSON','All core features + JSON backup'],
+p_p1:['زبائن غير محدودين','Clients illimités','Unlimited customers'],
+p_p2:['تصدير CSV وملخص أسبوعي','Export CSV et résumé hebdomadaire','CSV export + weekly summary'],
+p_cur:['الخطة الحالية','Offre actuelle','Current plan'],
+p_tofree:['التبديل إلى المجانية','Passer à Gratuit','Switch to Free'],p_try:['تجربة الاحترافية','Essayer Pro','Try Pro'],
+p_demo:['عرض تجريبي للتبديل فقط؛ لا يوجد أي دفع حقيقي.','Démo uniquement : aucun paiement réel.','Demo toggle only: no real payment.'],
+p_on:['تم تفعيل النسخة الاحترافية (تجريبي)','Pro activé (démo)','Pro enabled (demo)'],
+p_off:['عدت إلى النسخة المجانية','Retour à Gratuit','Back to Free'],
+needpro:['هذه الميزة في النسخة الاحترافية','Fonction réservée à Pro','This is a Pro feature'],
+tools:['النسخ الاحتياطي والأدوات','Sauvegarde et outils','Backup & tools'],
+b_json:['⬇ نسخة احتياطية JSON','⬇ Sauvegarde JSON','⬇ JSON backup'],b_imp:['⬆ استيراد نسخة','⬆ Importer','⬆ Import backup'],
+b_csv:['📄 تصدير CSV (احترافي)','📄 Export CSV (Pro)','📄 CSV export (Pro)'],b_wk:['📊 ملخص أسبوعي (احترافي)','📊 Résumé hebdo (Pro)','📊 Weekly summary (Pro)'],
+b_demo:['↺ إعادة ضبط البيانات التجريبية','↺ Réinitialiser la démo','↺ Reset demo data'],b_wipe:['🗑 مسح كل البيانات','🗑 Tout effacer','🗑 Wipe all data'],
+x_json:['تم تصدير النسخة الاحتياطية','Sauvegarde exportée','Backup exported'],x_csv:['تم تصدير CSV','CSV exporté','CSV exported'],
+imp_q:['سيتم استبدال بياناتك الحالية بالنسخة المستوردة. متابعة؟','Vos données actuelles seront remplacées. Continuer ?','Your current data will be replaced. Continue?'],
+imp_ok:['تم الاستيراد','Importé','Imported'],imp_bad:['ملف غير صالح','Fichier invalide','Invalid file'],
+demo_q:['استبدال كل بياناتك ببيانات تجريبية؟ (صدّر نسخة احتياطية أولاً)','Remplacer vos données par la démo ? (sauvegardez d’abord)','Replace your data with demo data? (back up first)'],
+demo_ok:['تم تحميل البيانات التجريبية','Démo chargée','Demo data loaded'],
+wipe_q:['مسح كل الزبائن والعمليات نهائياً؟','Effacer tous les clients et opérations ?','Permanently erase all customers and records?'],
+wiped:['تم المسح','Effacé','Erased'],
+nosave:['تعذّر الحفظ المحلي: صدّر نسخة احتياطية','Échec de sauvegarde locale : exportez une copie','Local save failed: export a backup'],
+h_csv:['الاسم|الهاتف|الرصيد|الحالة|حد الائتمان|آخر دفعة','Nom|Téléphone|Solde|Statut|Plafond|Dernier paiement','Name|Phone|Balance|Status|Limit|Last payment'],
+wk_t:['الملخص الأسبوعي','Résumé hebdomadaire','Weekly summary'],
+wk_b:['ملخص الأسبوع (آخر 7 أيام)\n• دفعات مستلمة: {0}\n• ديون جديدة: {1}\n• إجمالي المستحق حالياً: {2}\n• زبائن متأخرون: {3}',
+ 'Résumé de la semaine (7 derniers jours)\n• Paiements reçus : {0}\n• Nouvelles dettes : {1}\n• Total dû : {2}\n• Clients en retard : {3}',
+ 'Week summary (last 7 days)\n• Payments received: {0}\n• New debts: {1}\n• Total outstanding: {2}\n• Overdue customers: {3}'],
+lg_t:['تسجيل الدخول','Connexion','Log in'],rg_t:['حساب جديد','Créer un compte','Sign up'],
+idl:['رقم الهاتف أو البريد الإلكتروني','Téléphone ou e-mail','Phone or email'],
+pass:['كلمة السر','Mot de passe','Password'],pass2:['تأكيد كلمة السر','Confirmer le mot de passe','Confirm password'],
+fname:['الاسم الكامل *','Nom complet *','Full name *'],
+shop:['اسم المحل (اختياري)','Nom du commerce (facultatif)','Shop name (optional)'],
+phoneR:['رقم الهاتف *','Téléphone *','Phone number *'],emailR:['البريد الإلكتروني *','E-mail *','Email *'],
+mkacc:['إنشاء الحساب','Créer le compte','Create account'],enter:['دخول','Se connecter','Log in'],
+forgot:['نسيت كلمة السر؟','Mot de passe oublié ?','Forgot password?'],
+rs_t:['استعادة كلمة السر','Réinitialiser le mot de passe','Reset password'],
+rs_h:['أدخل بريدك المسجّل وسنرسل لك رابطاً لتعيين كلمة سر جديدة.','Saisissez votre e-mail : nous vous enverrons un lien de réinitialisation.','Enter your email and we will send you a reset link.'],
+newpass:['كلمة السر الجديدة','Nouveau mot de passe','New password'],
+rs_btn:['إرسال رابط الاستعادة','Envoyer le lien','Send reset link'],
+rs_ok:['تم تغيير كلمة السر، سجّل دخولك','Mot de passe modifié, connectez-vous','Password changed, please log in'],
+e_name:['أدخل اسمك','Saisissez votre nom','Enter your name'],
+e_phone:['رقم هاتف غير صالح','Numéro invalide','Invalid phone number'],
+e_email:['بريد إلكتروني غير صالح','E-mail invalide','Invalid email'],
+e_pass:['كلمة السر 6 أحرف على الأقل','6 caractères minimum','Password needs 6+ characters'],
+e_match:['كلمتا السر غير متطابقتين','Mots de passe différents','Passwords do not match'],
+e_dup:['الهاتف أو البريد مسجّل مسبقاً','Téléphone ou e-mail déjà utilisé','Phone or email already registered'],
+e_bad:['بيانات الدخول غير صحيحة','Identifiants incorrects','Incorrect credentials'],
+e_nf:['لا حساب يطابق الهاتف والبريد معاً','Aucun compte ne correspond','No account matches both'],
+anote:['بياناتك محفوظة في حسابك على خادم آمن (Firebase) وتتزامن بين أجهزتك بعد تسجيل الدخول.','Vos données sont enregistrées sur un serveur sécurisé (Firebase) et synchronisées entre vos appareils.','Your data is stored securely (Firebase) and syncs across your devices after you log in.'],
+acct:['حسابي','Mon compte','My account'],logout:['تسجيل الخروج','Se déconnecter','Log out'],
+disc:['أداة تنظيم وسجل استرشادي للتاجر/الحرفي؛ لا تنفّذ تحويلات مالية ولا تغني عن المحاسبة القانونية أو النسخ الاحتياطي الدوري.','Outil d’organisation et registre indicatif pour commerçants/artisans ; n’effectue aucun virement et ne remplace ni la comptabilité légale ni les sauvegardes régulières.','An organizing tool and indicative record for shopkeepers/artisans; it makes no money transfers and does not replace legal accounting or regular backups.'],
+theme:['تبديل الوضع الليلي','Basculer le mode sombre','Toggle dark mode'],
+chk_mail:['تم إنشاء الحساب. افتح رابط التأكيد في بريدك ثم سجّل الدخول.','Compte créé. Confirmez via le lien reçu par e-mail, puis connectez-vous.','Account created. Confirm via the link sent to your email, then log in.'],
+e_net:['تعذّر الاتصال بالخادم، حاول مجدداً','Connexion au serveur impossible, réessayez','Could not reach the server, try again'],
+rs_sent:['إن كان البريد مسجّلاً فقد أرسلنا رابط الاستعادة','Si l’e-mail existe, un lien a été envoyé','If the email exists, a reset link has been sent'],
+nw_t:['كلمة سر جديدة','Nouveau mot de passe','New password'],
+rs_btn2:['حفظ كلمة السر','Enregistrer','Save password'],
+pw_ok:['تم تغيير كلمة السر','Mot de passe modifié','Password changed'],
+tabE:['بالبريد','E-mail','E-mail'],tabP:['بالهاتف','Téléphone','Phone'],
+emailL:['البريد الإلكتروني','E-mail','Email'],phoneL:['رقم الهاتف','Numéro de téléphone','Phone number'],
+sendc:['إرسال رمز التحقق','Envoyer le code','Send code'],verifyb:['تأكيد الرمز','Confirmer le code','Verify code'],
+codel:['رمز التحقق (6 أرقام)','Code de vérification (6 chiffres)','Verification code (6 digits)'],codesent:['أرسلنا الرمز إلى','Code envoyé au','Code sent to'],
+chnum:['تغيير الرقم','Changer le numéro','Change number'],
+phnote:['رقم جزائري يبدأ بـ 0، أو اكتب الرمز الدولي مثل +33…','Numéro algérien commençant par 0, ou indicatif international (+33…)','Algerian number starting with 0, or international format (+33…)'],
+pf_t:['أكمل بياناتك','Complétez votre profil','Complete your profile'],
+e_code:['رمز التحقق غير صحيح أو منتهٍ','Code invalide ou expiré','Invalid or expired code'],e_many:['محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة','Trop de tentatives, patientez un moment','Too many attempts, please wait'],
+e_unauth:['هذا النطاق غير مضاف في Firebase (Authorized domains)','Domaine non autorisé dans Firebase (Authorized domains)','Domain not authorized in Firebase (Authorized domains)'],
+e_off:['طريقة الدخول غير مفعّلة في Firebase','Méthode de connexion non activée dans Firebase','Sign-in method not enabled in Firebase'],
+e_cfg:['إعدادات Firebase خاطئة أو طريقة الدخول غير مفعّلة','Configuration Firebase incorrecte ou méthode non activée','Wrong Firebase config or sign-in method not enabled'],
+e_db:['قاعدة البيانات غير جاهزة: أنشئ Firestore وانشر القواعد','Base de données non prête : créez Firestore et publiez les règles','Database not ready: create Firestore and deploy rules'],
+needhost:['افتح الموقع من رابطه (https) وليس كملف محلي، وإلا لن يعمل تسجيل الدخول','Ouvrez le site via son lien https, pas comme fichier local','Open the site from its https link, not as a local file'],
+nocfg:['لم تُضبط إعدادات Firebase بعد: افتح index.html وضع قيمك مكان YOUR_API_KEY (انظر README)','Firebase non configuré : ouvrez index.html et remplacez YOUR_API_KEY (voir README)','Firebase is not configured: open index.html and replace YOUR_API_KEY (see README)'],
+offline:['لا يوجد اتصال بالإنترنت','Pas de connexion Internet','No internet connection'],
+net_block:['الاتصال بالإنترنت محجوب في هذه المعاينة. انشر الملف على استضافة (Netlify أو GitHub Pages) وافتحه من الرابط.','Connexion bloquée dans cet aperçu. Hébergez le fichier (Netlify, GitHub Pages) et ouvrez le lien.','Network is blocked in this preview. Host the file (Netlify, GitHub Pages) and open the link.']
+};
+const QK=[['مواد بناء','سلة غذائية','صيانة','قطع غيار','خياطة','تصليح'],['Matériaux','Panier alimentaire','Entretien','Pièces détachées','Couture','Réparation'],['Building materials','Grocery basket','Maintenance','Spare parts','Sewing','Repair']];
+const CUR=['دج','DA','DA'];
 
-  for (let hour = 8; hour < 24; hour++) {
-    const option = document.createElement("option");
-    option.value = String(hour).padStart(2, "0") + ":00";
-    option.textContent = option.value;
-    timeSelect.appendChild(option);
-  }
+/* ===== أدوات عامة ===== */
+const jget=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+const pad=n=>String(n).padStart(2,'0');
+const isoD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>isoD(new Date());
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return isoD(d)};
+const days=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const fd=s=>s.split('-').reverse().join('/');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P=jget('daftar_prefs_v2',null);
+if(!P){const nl=(navigator.language||'ar').slice(0,2);P={lang:LG.includes(nl)?nl:'ar',theme:'auto'}}
+let L=Math.max(0,LG.indexOf(P.lang));
+const t=(k,...a)=>{let s=T[k][L];a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
+const fmt=(n,l=L)=>new Intl.NumberFormat('fr-FR').format(Math.round(n)).replace(/[\u202f\u00a0]/g,' ')+' '+CUR[l];
+const bd=s=>'<bdi>'+s+'</bdi>';
 
-  function getBookings() {
-    try { return JSON.parse(localStorage.getItem("mal3abna-bookings")) || []; }
-    catch { return []; }
-  }
-  function saveBookings(bookings) {
-    localStorage.setItem("mal3abna-bookings", JSON.stringify(bookings));
-  }
-  function showNotice(message, type) {
-    notice.textContent = message;
-    notice.className = "notice " + type;
-  }
-  function renderBookings() {
-    const bookings = getBookings().sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
-    list.innerHTML = "";
-    if (!bookings.length) {
-      list.innerHTML = '<div class="empty">لا توجد حجوزات حتى الآن.<br>أضف أول حجز من النموذج.</div>';
-      return;
+/* ===== الحسابات (Firebase) ===== */
+/* ↓↓↓ ضع إعدادات مشروعك هنا: Firebase Console ▸ Project settings ▸ Your apps ▸ Web ↓↓↓ */
+const firebaseConfig={apiKey:"AIzaSyC4jCicWlJc14iM7gcAPEFU0IDkUh4wRVA",authDomain:"dafter-611e7.firebaseapp.com",projectId:"dafter-611e7",storageBucket:"dafter-611e7.firebasestorage.app",messagingSenderId:"629901840405",appId:"1:629901840405:web:bbe637dd316abc0a767e1c"};
+/* ↑↑↑ ------------------------------------------------------------------------ ↑↑↑ */
+let FA=null,DB=null;
+if(window.firebase&&firebaseConfig.apiKey!=="YOUR_API_KEY"){firebase.initializeApp(firebaseConfig);FA=firebase.auth();DB=firebase.firestore()}
+let U=null,S=null,filter='all',q='',curC=null,curType='debt',busy=false,pendingProf=null,conf=null,rv=null;
+const LIMFREE=15,LATE=30;
+const okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const toE164=p=>{let d=String(p).trim(),plus=d.startsWith('+');d=d.replace(/\D/g,'');if(plus)return '+'+d;if(d.startsWith('00'))return '+'+d.slice(2);if(d.startsWith('213'))return '+'+d;if(d.startsWith('0'))return '+213'+d.slice(1);return '+213'+d};
+const okE164=s=>/^\+\d{9,15}$/.test(s);
+const uref=()=>DB.collection('users').doc(U.id),cref=()=>uref().collection('customers'),tref=()=>uref().collection('transactions');
+const fromC=d=>{const r=d.data();return {id:d.id,name:r.name||'-',phone:r.phone||'',note:r.note||'',limit:+r.limit||0,created:r.created||''}};
+const fromT=d=>{const r=d.data();return {id:d.id,cid:r.cid,type:r.type,amt:+r.amt,date:r.date,desc:r.desc||''}};
+const rowC=(c,i=0)=>({name:c.name,phone:c.phone||'',note:c.note||'',limit:c.limit||0,created:c.created||today(),ts:Date.now()+i});
+const rowT=(x,i=0)=>({cid:x.cid,type:x.type,amt:x.amt,date:x.date,desc:x.desc||'',ts:Date.now()+i});
+async function commit(ops){for(let i=0;i<ops.length;i+=400){const b=DB.batch();ops.slice(i,i+400).forEach(o=>o[0]==='del'?b.delete(o[1]):b.set(o[1],o[2]));await b.commit()}}
+const wipeOps=()=>[...S.tx.map(x=>['del',tref().doc(x.id)]),...S.customers.map(c=>['del',cref().doc(c.id)])];
+function err(sel,k){const e=$(sel);e.classList.remove('okm');e.textContent=k?t(k):''}
+function errc(sel,x){const k=fbErr(x),e=$(sel);e.classList.remove('okm');e.textContent=t(k)+(x&&x.code&&k==='e_net'?' ['+x.code+']':'')}
+function fbErr(e){const c=(e&&e.code)||'';
+  if(/network/.test(c))return 'e_net';
+  if(/invalid-api-key|api-key-not-valid|configuration-not-found|app-not-authorized|admin-restricted/.test(c))return 'e_cfg';
+  if(c==='permission-denied'||c==='failed-precondition'||c==='not-found')return 'e_db';
+  if(c==='auth/email-already-in-use')return 'e_dup';
+  if(c==='auth/invalid-email')return 'e_email';
+  if(c==='auth/weak-password')return 'e_pass';
+  if(c==='auth/too-many-requests'||c==='auth/quota-exceeded')return 'e_many';
+  if(c==='auth/invalid-phone-number'||c==='auth/missing-phone-number')return 'e_phone';
+  if(/verification-code|code-expired/.test(c))return 'e_code';
+  if(c==='auth/unauthorized-domain')return 'e_unauth';
+  if(c==='auth/operation-not-allowed')return 'e_off';
+  if(/user-not-found|wrong-password|invalid-credential/.test(c))return 'e_bad';
+  return 'e_net'}
+function authTab(k){
+  $('#fL').hidden=k!=='L';$('#fP').hidden=k!=='P';$('#fR').hidden=k!=='R';
+  ['L','P','R'].forEach(x=>$('#tab'+x).setAttribute('aria-selected',x===k));
+  err('#lErr');err('#pErr');err('#rErr');if(k==='P')backPhone();
+}
+function noCfg(){const b=$('#netWarn');b.removeAttribute('data-i');b.textContent=t('nocfg');b.hidden=false;toast(t('nocfg'))}
+function netCheck(){if(!FA)return;if(location.protocol==='file:'){const b=$('#netWarn');b.removeAttribute('data-i');b.textContent=t('needhost');b.hidden=false;return}
+  const f=()=>{$('#netWarn').hidden=navigator.onLine};f();addEventListener('online',f);addEventListener('offline',f)}
+async function doReg(){
+  if(!FA)return noCfg();if(busy)return;
+  const n=$('#rName').value.trim(),shop=$('#rShop').value.trim(),ph=$('#rPhone').value.trim(),em=$('#rEmail').value.trim().toLowerCase(),p=$('#rPass').value,p2=$('#rPass2').value;
+  let e='';
+  if(!n)e='e_name';else if(ph&&!okE164(toE164(ph)))e='e_phone';else if(!okMail(em))e='e_email';else if(p.length<6)e='e_pass';else if(p!==p2)e='e_match';
+  if(e)return err('#rErr',e);
+  busy=true;err('#rErr');pendingProf={name:n,shop,phone:ph};
+  try{await FA.createUserWithEmailAndPassword(em,p)}catch(x){pendingProf=null;errc('#rErr',x)}
+  busy=false;
+}
+async function doLogin(){
+  if(!FA)return noCfg();if(busy)return;
+  const em=$('#lId').value.trim().toLowerCase(),p=$('#lPass').value;
+  if(!em||!p)return err('#lErr','e_bad');
+  busy=true;err('#lErr');
+  try{await FA.signInWithEmailAndPassword(em,p)}catch(x){errc('#lErr',x)}
+  busy=false;
+}
+/* الدخول بالهاتف (رمز SMS) */
+function mkVerifier(){try{if(rv)rv.clear()}catch(e){}$('#rc').innerHTML='';rv=new firebase.auth.RecaptchaVerifier('rc',{size:'invisible'});return rv}
+function phoneGo(){return $('#pS1').hidden?verifyCode():sendCode()}
+async function sendCode(){
+  if(!FA)return noCfg();if(busy)return;
+  const ph=toE164($('#pNum').value);if(!okE164(ph))return err('#pErr','e_phone');
+  busy=true;err('#pErr');FA.languageCode=LG[L];
+  try{conf=await FA.signInWithPhoneNumber(ph,mkVerifier());$('#pSent').textContent=ph;$('#pS1').hidden=true;$('#pS2').hidden=false;$('#pCode').value='';$('#pCode').focus()}
+  catch(x){errc('#pErr',x);try{rv.clear()}catch(e){}}
+  busy=false;
+}
+async function verifyCode(){
+  if(busy||!conf)return;
+  const c=$('#pCode').value.trim();if(!/^\d{6}$/.test(c))return err('#pErr','e_code');
+  busy=true;err('#pErr');
+  try{await conf.confirm(c)}catch(x){errc('#pErr',x)}
+  busy=false;
+}
+function backPhone(){conf=null;$('#pS2').hidden=true;$('#pS1').hidden=false;err('#pErr')}
+function openReset(){$('#sEmail').value=$('#lId').value.trim();err('#sErr');$('#dReset').showModal()}
+async function doReset(){
+  if(!FA)return noCfg();
+  const em=$('#sEmail').value.trim().toLowerCase();if(!okMail(em))return err('#sErr','e_email');
+  try{FA.languageCode=LG[L];await FA.sendPasswordResetEmail(em)}catch(x){if(!/user-not-found/.test(x.code||''))return errc('#sErr',x)}
+  $('#dReset').close();toast(t('rs_sent'));
+}
+async function saveProf(){
+  const n=$('#pfName').value.trim();if(!n)return err('#pfErr','e_name');
+  const shop=$('#pfShop').value.trim();
+  try{await uref().set({full_name:n,shop_name:shop},{merge:true})}catch(e){return err('#pfErr','e_net')}
+  U.name=n;U.shop=shop;$('#dProf').close();render();
+}
+async function start(user){
+  let askProf=false;
+  try{
+    const ref=DB.collection('users').doc(user.id);
+    const snap=await ref.get();let p;
+    if(snap.exists)p=snap.data();
+    else{
+      const pp=pendingProf||{};
+      p={full_name:pp.name||user.email||user.phone||'',shop_name:pp.shop||'',phone:pp.phone||user.phone||'',plan:'free',created:today()};
+      await ref.set(p);askProf=!pp.name&&!user.email;
     }
-    bookings.forEach(booking => {
-      const item = document.createElement("div");
-      item.className = "booking";
-      const details = document.createElement("div");
-      const title = document.createElement("strong");
-      title.textContent = booking.name + " — الملعب " + booking.pitch;
-      const info = document.createElement("small");
-      info.textContent = booking.date + " | " + booking.time + " | " + prices[booking.pitch] + " دج";
-      details.append(title, info);
-      const cancel = document.createElement("button");
-      cancel.className = "cancel";
-      cancel.type = "button";
-      cancel.textContent = "إلغاء";
-      cancel.addEventListener("click", () => {
-        saveBookings(getBookings().filter(b => b.id !== booking.id));
-        renderBookings();
-      });
-      item.append(details, cancel);
-      list.appendChild(item);
-    });
-  }
+    pendingProf=null;
+    const [cs,tx]=await Promise.all([ref.collection('customers').orderBy('ts').get(),ref.collection('transactions').orderBy('ts').get()]);
+    U={id:user.id,email:user.email||'',name:p.full_name||user.email||user.phone||'',shop:p.shop_name||'',phone:p.phone||user.phone||''};
+    S={customers:cs.docs.map(fromC),tx:tx.docs.map(fromT),settings:{plan:p.plan||'free'}};
+  }catch(e){console.error(e);toast(t(fbErr(e)==='e_net'?'e_db':fbErr(e))+' ['+(e.code||e.message)+']');return}
+  filter='all';q='';$('#q').value='';conf=null;
+  ['lId','lPass','rName','rShop','rPhone','rEmail','rPass','rPass2','pNum','pCode'].forEach(i=>$('#'+i).value='');
+  backPhone();
+  $('#auth').hidden=true;$('#app').hidden=false;render();
+  if(askProf){$('#pfName').value='';$('#pfShop').value='';err('#pfErr');$('#dProf').showModal()}
+}
+async function logout(){$('#dAcct').close();await FA.signOut()}
+function showAuth(){U=null;S=null;$('#app').hidden=true;$('#auth').hidden=false;authTab('L')}
+function openAcct(){
+  $('#dAcct').innerHTML=`<h3>${esc(U.name)}</h3><p class="mut" style="margin:0">${U.shop?esc(U.shop)+'<br>':''}<bdi dir="ltr">${esc(U.phone)}</bdi><br><bdi dir="ltr">${esc(U.email)}</bdi></p>
+  <div class="acts"><button class="btn" onclick="$('#dAcct').close();openPlans()">${pro()?t('plan_pro'):t('p_free')}</button></div>
+  <div class="acts"><button class="btn d" onclick="logout()">${t('logout')}</button><button class="btn" onclick="$('#dAcct').close()">${t('close')}</button></div>`;
+  $('#dAcct').showModal();
+}
+if(FA)FA.onAuthStateChanged(u=>{
+  if(u){if(!U||U.id!==u.uid)setTimeout(()=>start({id:u.uid,email:u.email||'',phone:u.phoneNumber||''}),0)}
+  else setTimeout(showAuth,0);
+});else document.addEventListener('DOMContentLoaded',()=>{$('#auth').hidden=false;noCfg();if(!window.firebase){$('#netWarn').textContent='Firebase SDK: '+t('offline')}});
 
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const name = document.querySelector("#customer").value.trim();
-    const phone = document.querySelector("#phone").value.trim();
-    const pitch = document.querySelector("#pitch").value;
-    const date = dateInput.value;
-    const time = timeSelect.value;
-    if (!name || !phone || !date || !time) {
-      showNotice("يرجى ملء جميع الحقول.", "error");
-      return;
-    }
-    if (date < localToday) {
-      showNotice("لا يمكن الحجز في تاريخ مضى.", "error");
-      return;
-    }
-    const chosenDateTime = new Date(date + "T" + time);
-    if (chosenDateTime < new Date()) {
-      showNotice("هذا الوقت قد مضى. اختر وقتاً آخر.", "error");
-      return;
-    }
-    const bookings = getBookings();
-    const conflict = bookings.some(b => b.pitch === pitch && b.date === date && b.time === time);
-    if (conflict) {
-      showNotice("هذا الملعب محجوز في هذا الوقت. اختر وقتاً آخر أو ملعباً مختلفاً.", "error");
-      return;
-    }
-    bookings.push({ id: Date.now().toString(), name, phone, pitch, date, time });
-    saveBookings(bookings);
-    renderBookings();
-    showNotice("تم تسجيل الحجز بنجاح! ⚽", "success");
-    form.reset();
-    dateInput.value = localToday;
-  });
+/* ===== البيانات التجريبية ===== */
 
-  renderBookings();
+/* ===== الحساب والعرض ===== */
+const pro=()=>S&&S.settings.plan==='pro';
+
+function calc(c){
+  const tx=S.tx.filter(x=>x.cid===c.id).sort((a,b)=>b.date.localeCompare(a.date));
+  const debt=tx.filter(x=>x.type==='debt').reduce((s,x)=>s+x.amt,0),paid=tx.filter(x=>x.type==='pay').reduce((s,x)=>s+x.amt,0);
+  const bal=debt-paid,lastPay=tx.find(x=>x.type==='pay')||null;
+  const d0=tx.filter(x=>x.type==='debt').sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const ref=lastPay?lastPay.date:(d0?d0.date:today());
+  const idle=bal>0?days(ref,today()):0;
+  return {tx,bal,lastPay,idle,st:bal<=0?'paid':idle>LATE?'late':'part',over:c.limit>0&&bal>c.limit};
+}
+const stL=k=>t('f_'+k);
+function render(){
+  if(!S)return;
+  S.customers.forEach(c=>c._=calc(c));
+  const dbt=S.customers.filter(c=>c._.bal>0),total=dbt.reduce((s,c)=>s+c._.bal,0);
+  const wk=S.tx.filter(x=>x.type==='pay'&&days(x.date,today())<7&&days(x.date,today())>=0).reduce((s,x)=>s+x.amt,0);
+  const liq=dbt.reduce((s,c)=>s+c._.bal*(c._.st==='late'?.25:.6),0);
+  $('#sTotal').innerHTML=bd(fmt(total));$('#sCount').textContent=dbt.length;
+  $('#sWeek').innerHTML=bd(fmt(wk));$('#sLiq').innerHTML=bd(fmt(liq));
+  $('#greet').textContent=t('hello',U.name.split(' ')[0]);
+  $('#avBtn').textContent=U.name.trim().charAt(0).toUpperCase();
+  $('#planPill').textContent=pro()?t('plan_pro'):t('plan_free',S.customers.length,LIMFREE);
+  const late=S.customers.filter(c=>c._.st==='late').length,over=S.customers.filter(c=>c._.over).length,ab=$('#alertBox');
+  if(late||over){ab.hidden=false;ab.textContent=t('alert_')+[late?t('nlate',late):'',over?t('nover',over):''].filter(Boolean).join(' • ')}else ab.hidden=true;
+  const cnt=k=>k==='all'?S.customers.length:S.customers.filter(c=>c._.st===k).length;
+  $('#chips').innerHTML=['all','late','part','paid'].map(k=>`<button class="chip" aria-pressed="${filter===k}" onclick="filter='${k}';render()">${t('f_'+k)} (${cnt(k)})</button>`).join('');
+  const qq=q.trim().toLowerCase().replace(/\s/g,'');
+  const ord={late:0,part:1,paid:2};
+  const Ls=S.customers.filter(c=>(filter==='all'||c._.st===filter)&&(!qq||(c.name+c.phone).toLowerCase().replace(/\s/g,'').includes(qq)))
+    .sort((a,b)=>(b._.over-a._.over)||(ord[a._.st]-ord[b._.st])||(b._.bal-a._.bal));
+  $('#list').innerHTML=Ls.length?Ls.map(c=>{
+    const k=c._,cls=k.over?'over':k.st,pc=c.limit>0?Math.min(100,k.bal/c.limit*100):0;
+    return `<button class="cust ${cls}" onclick="openDet('${c.id}')"><span class="av">${esc(c.name.trim().charAt(0).toUpperCase())}</span><span class="cb">
+      <span class="row"><span class="nm">${esc(c.name)}</span><span class="bal">${bd(fmt(Math.max(k.bal,0)))}</span></span>
+      <span class="row" style="margin-top:3px"><span><span class="tag ${k.st==='late'?'w':k.st==='paid'?'g':''}">${stL(k.st)}</span>${k.over?`<span class="tag b">${t('overl')}</span>`:''}${k.st==='late'?`<span class="tag w">${t('idle',k.idle)}</span>`:''}</span>
+      <span class="mut">${k.lastPay?t('lastpay')+fd(k.lastPay.date):t('nopay')}</span></span>
+      ${c.limit>0&&k.bal>0?`<span class="meter" style="display:block"><i class="${pc>=100?'hi':''}" style="width:${pc}%"></i></span>`:''}</span></button>`}).join('')
+   :`<div class="empty">${S.customers.length?t('none'):t('empty')}</div>`;
+}
+/* ===== الزبائن ===== */
+function openCust(){
+  if(!pro()&&S.customers.length>=LIMFREE){toast(t('limitreach',LIMFREE));openPlans();return}
+  ['cName','cPhone','cLimit','cNote'].forEach(i=>$('#'+i).value='');$('#dCust').showModal();$('#cName').focus();
+}
+async function saveCust(){
+  const n=$('#cName').value.trim();if(!n){toast(t('needname'));return}
+  const c={id:uid(),name:n,phone:$('#cPhone').value.trim(),note:$('#cNote').value.trim(),limit:Math.max(0,+$('#cLimit').value.replace(/\s/g,'')||0),created:today()};
+  try{await cref().doc(c.id).set(rowC(c))}catch(e){toast(t('e_net'));return}
+  S.customers.push(c);$('#dCust').close();render();toast(t('added',n));
+}
+async function delCust(id){
+  const c=S.customers.find(x=>x.id===id);if(!confirm(t('delcq',c.name)))return;
+  try{await commit([...S.tx.filter(x=>x.cid===id).map(x=>['del',tref().doc(x.id)]),['del',cref().doc(id)]])}catch(e){return toast(t('e_net'))}
+  S.customers=S.customers.filter(x=>x.id!==id);S.tx=S.tx.filter(x=>x.cid!==id);$('#dDet').close();render();toast(t('deleted'));
+}
+function openDet(id){
+  curC=id;const c=S.customers.find(x=>x.id===id),k=calc(c);
+  $('#dDet').innerHTML=`<h3>${esc(c.name)}</h3>
+   <div class="row"><span class="mut">${t('bal')}</span><b class="bal" style="color:${k.bal>0?'var(--bad)':'var(--ok)'}">${bd(fmt(Math.max(k.bal,0)))}</b></div>
+   <p class="mut" style="margin:6px 0"><span class="tag ${k.st==='late'?'w':k.st==='paid'?'g':''}">${stL(k.st)}</span>${k.over?`<span class="tag b">${t('overl')}</span>`:''}
+    ${c.limit>0?t('limitis',bd(fmt(c.limit))):t('nolim')}${c.phone?' • '+bd(esc(c.phone)):''}${c.note?'<br>'+esc(c.note):''}</p>
+   <div class="acts"><button class="btn p" onclick="openTx('debt')">${t('newdebt')}</button><button class="btn p" onclick="openTx('pay')">${t('newpay')}</button></div>
+   <div class="acts"><button class="btn" onclick="share()">${t('share')}</button></div>
+   <h3 style="margin-top:16px">${t('hist')}</h3>
+   ${k.tx.length?k.tx.map(x=>`<div class="tx ${x.type}"><span>${t(x.type)} — ${esc(x.desc||t('nodesc'))}<br><span class="mut">${fd(x.date)}</span></span><span><b>${bd((x.type==='debt'?'+':'−')+fmt(x.amt))}</b><button class="x" aria-label="${t('delq')}" onclick="delTx('${x.id}')">✕</button></span></div>`).join(''):`<p class="mut">${t('nohist')}</p>`}
+   <div class="acts"><button class="btn d sm" onclick="delCust('${id}')">${t('delc')}</button><button class="btn sm" onclick="$('#dDet').close()">${t('close')}</button></div>`;
+  if(!$('#dDet').open)$('#dDet').showModal();
+}
+
+/* ===== العمليات ===== */
+function openTx(type){
+  $('#xAmt').value='';$('#xDesc').value='';$('#xDate').value=today();setType(type);
+  $('#qk').innerHTML=QK[L].map((w,i)=>`<button class="chip" onclick="$('#xDesc').value=QK[L][${i}]">${w}</button>`).join('');
+  $('#dTx').showModal();$('#xAmt').focus();
+}
+function setType(ty){curType=ty;$('#txTitle').textContent=t(ty==='debt'?'t_debt':'t_pay');$('#tDebt').classList.toggle('p',ty==='debt');$('#tPay').classList.toggle('p',ty==='pay')}
+async function saveTx(){
+  const a=+$('#xAmt').value.replace(/\s/g,'');if(!(a>0)){toast(t('e_amt'));return}
+  const x={id:uid(),cid:curC,type:curType,amt:a,date:$('#xDate').value||today(),desc:$('#xDesc').value.trim()};
+  try{await tref().doc(x.id).set(rowT(x))}catch(e){return toast(t('e_net'))}
+  S.tx.push(x);$('#dTx').close();render();openDet(curC);toast(t(curType==='debt'?'s_debt':'s_pay'));
+}
+async function delTx(id){if(!confirm(t('delq')))return;try{await tref().doc(id).delete()}catch(e){return toast(t('e_net'))}S.tx=S.tx.filter(x=>x.id!==id);render();openDet(curC)}
+/* ===== المشاركة ===== */
+function buildMsg(c,l){
+  const k=calc(c);
+  const last=k.lastPay?fmt(k.lastPay.amt,l)+' '+T.m_on[l]+' '+fd(k.lastPay.date):T.m_nolast[l];
+  return T.msg[l].replace('{0}',c.name.split(' ')[0]).replace('{1}',fmt(Math.max(k.bal,0),l)).replace('{2}',last).replace('{3}',U.shop?'\n— '+U.shop:'');
+}
+function share(l=L){
+  const c=S.customers.find(x=>x.id===curC);
+  let ph=c.phone.replace(/\D/g,'');if(ph.startsWith('0'))ph='213'+ph.slice(1);
+  const m=buildMsg(c,l);
+  $('#dTxt').innerHTML=`<h3>${t('sh_t')}</h3><div class="dlsw">${LN.map((n,i)=>`<button class="chip" aria-pressed="${i===l}" onclick="share(${i})">${n}</button>`).join('')}</div>
+   <p class="mut" style="margin:0 0 8px">${t('sh_n')}</p><div class="msg" id="mTxt" dir="${l?'ltr':'rtl'}">${esc(m)}</div>
+   <div class="acts"><button class="btn p" onclick="copyTxt()">${t('copy')}</button>
+   <a class="btn p" style="display:grid;place-items:center;text-decoration:none" href="https://wa.me/${ph}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${t('wa')}</a>
+   <button class="btn" onclick="$('#dTxt').close();openDet(curC)">${t('back')}</button></div>`;
+  $('#dDet').close();if(!$('#dTxt').open)$('#dTxt').showModal();
+}
+function textDlg(title,text){
+  $('#dTxt').innerHTML=`<h3>${title}</h3><div class="msg" id="mTxt">${esc(text)}</div><div class="acts"><button class="btn p" onclick="copyTxt()">${t('copy')}</button><button class="btn" onclick="$('#dTxt').close()">${t('close')}</button></div>`;
+  $('#dTxt').showModal();
+}
+function copyTxt(){
+  const x=$('#mTxt').textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const r=document.createRange();r.selectNodeContents($('#mTxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast(t('copyman'))});
+}
+
+/* ===== الخطط والتصدير ===== */
+function openPlans(){
+  const p=pro();
+  $('#dPlan').innerHTML=`<h3>${t('pl_t')}</h3>
+  <div class="pl ${!p?'on':''}"><b>${t('p_free')}</b><ul><li>${t('p_f1',LIMFREE)}</li><li>${t('p_f2')}</li></ul>${p?`<button class="btn sm" onclick="setPlan('free')">${t('p_tofree')}</button>`:`<span class="tag g">${t('p_cur')}</span>`}</div>
+  <div class="pl ${p?'on':''}"><b>${t('p_pro')}</b><ul><li>${t('p_p1')}</li><li>${t('p_p2')}</li></ul>${p?`<span class="tag g">${t('p_cur')}</span>`:`<button class="btn p sm" onclick="setPlan('pro')">${t('p_try')}</button>`}</div>
+  <p class="mut">${t('p_demo')}</p><div class="acts"><button class="btn" onclick="$('#dPlan').close()">${t('close')}</button></div>`;
+  if(!$('#dPlan').open)$('#dPlan').showModal();
+}
+async function setPlan(p){try{await uref().set({plan:p},{merge:true})}catch(e){return toast(t('e_net'))}S.settings.plan=p;render();openPlans();toast(t(p==='pro'?'p_on':'p_off'))}
+function needPro(){toast(t('needpro'));openPlans()}
+function download(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportCSV(){
+  if(!pro())return needPro();
+  const rows=[T.h_csv[L].split('|')];
+  S.customers.forEach(c=>{const k=calc(c);rows.push([c.name,c.phone,Math.max(k.bal,0),stL(k.st),c.limit||'',k.lastPay?k.lastPay.date:''])});
+  download('customers-'+today()+'.csv','text/csv;charset=utf-8','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'));
+  toast(t('x_csv'));
+}
+function weekly(){
+  if(!pro())return needPro();
+  const w=S.tx.filter(x=>days(x.date,today())<7&&days(x.date,today())>=0);
+  const sum=ty=>w.filter(x=>x.type===ty).reduce((s,x)=>s+x.amt,0);
+  const tot=S.customers.reduce((s,c)=>s+Math.max(calc(c).bal,0),0),lt=S.customers.filter(c=>calc(c).st==='late').map(c=>c.name);
+  textDlg(t('wk_t'),t('wk_b',fmt(sum('pay')),fmt(sum('debt')),fmt(tot),lt.length+(lt.length?' ('+lt.join(L?', ':'، ')+')':'')));
+}
+function exportJSON(){download('daftar-backup-'+today()+'.json','application/json',JSON.stringify({customers:S.customers.map(({_,...c})=>c),tx:S.tx,settings:S.settings},null,2));toast(t('x_json'))}
+function importJSON(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=async()=>{try{
+    const o=JSON.parse(r.result);if(!Array.isArray(o.customers)||!Array.isArray(o.tx))throw 0;
+    if(!pro()&&o.customers.length>LIMFREE){toast(t('limitreach',LIMFREE));return}
+    if(!confirm(t('imp_q')))return;
+    const map={},cs=o.customers.map(c=>{const id=uid();map[c.id]=id;return {id,name:String(c.name||'').trim()||'-',phone:c.phone||'',note:c.note||'',limit:+c.limit||0}});
+    const ts=o.tx.filter(x=>map[x.cid]&&+x.amt>0&&(x.type==='debt'||x.type==='pay')).map(x=>({id:uid(),cid:map[x.cid],type:x.type,amt:+x.amt,date:x.date||today(),desc:x.desc||''}));
+    try{await commit([...wipeOps(),...cs.map((c,i)=>['set',cref().doc(c.id),rowC(c,i)]),...ts.map((x,i)=>['set',tref().doc(x.id),rowT(x,i)])])}catch(e){toast(t('imp_bad'));await start({id:U.id,email:U.email,phone:U.phone});return}
+    S.customers=cs;S.tx=ts;render();toast(t('imp_ok'));
+  }catch(e){toast(t('imp_bad'))}finally{inp.value=''}};
+  r.readAsText(f);
+}
+async function wipe(){if(!confirm(t('wipe_q')))return;try{await commit(wipeOps())}catch(e){return toast(t('e_net'))}S.customers=[];S.tx=[];render();toast(t('wiped'))}
+/* ===== اللغة والمظهر ===== */
+function applyTheme(){if(P.theme==='light'||P.theme==='dark')document.documentElement.dataset.theme=P.theme;else delete document.documentElement.dataset.theme}
+function toggleTheme(){
+  const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
+  P.theme=dark?'light':'dark';applyTheme();jset('daftar_prefs_v2',P);
+}
+function setLang(i){
+  L=i;P.lang=LG[i];jset('daftar_prefs_v2',P);
+  document.documentElement.lang=LG[i];document.documentElement.dir=i?'ltr':'rtl';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
+  document.querySelectorAll('[data-lsw]').forEach(d=>d.innerHTML=LG.map((c,j)=>`<button aria-pressed="${j===i}" onclick="setLang(${j})">${j?c.toUpperCase():'ع'}</button>`).join(''));
+  document.title=t('app');
+  if(S){render();['dDet','dPlan','dAcct'].forEach(d=>{if($('#'+d).open)({dDet:()=>openDet(curC),dPlan:openPlans,dAcct:openAcct})[d]()});if($('#dTx').open)setType(curType)}
+}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+applyTheme();setLang(L);netCheck();
 </script>
 </body>
 </html>
