@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملاعبنا | حجز الملاعب</title>
+  <style>
+    :root {
+      --bg: #f4f7f5; --surface: #fff; --text: #17231c; --muted: #6b786f;
+      --green: #16834b; --green-dark: #10663a; --line: #e4ebe6;
+      --red: #c43c3c; --shadow: 0 12px 35px rgba(23, 55, 36, .08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: linear-gradient(120deg, #0d3825, #16834b); color: white; padding: 22px max(5%, calc((100% - 1120px)/2)); }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .brand { font-size: 25px; font-weight: 800; letter-spacing: -.5px; }
+    .brand span { color:#a8f0c5; }
+    .nav small { color:#d7eee0; }
+    .hero { max-width:1120px; margin: auto; padding: 45px 0 35px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 43px); margin: 0 0 12px; }
+    .hero p { color:#d9eee1; margin:0; line-height:1.8; }
+    main { max-width:1120px; margin: -5px auto 60px; padding: 0 18px; }
+    .section-title { display:flex; justify-content:space-between; align-items:end; gap:12px; margin:28px 0 16px; }
+    h2 { margin:0; font-size:22px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:6px; }
+    .pitches { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .pitch { background:var(--surface); border:1px solid var(--line); border-radius:17px; overflow:hidden; box-shadow:var(--shadow); }
+    .pitch-art { height:118px; background: repeating-linear-gradient(90deg,#197b48 0,#197b48 42px,#218b53 42px,#218b53 84px); position:relative; display:grid; place-items:center; }
+    .pitch-art:before { content:""; width:70%; height:65%; border:2px solid rgba(255,255,255,.7); border-radius:5px; position:absolute; }
+    .pitch-art:after { content:""; width:2px; height:65%; background:rgba(255,255,255,.7); position:absolute; }
+    .ball { font-size:37px; z-index:1; filter:drop-shadow(0 2px 2px #145b36); }
+    .pitch-info { padding:16px; }
+    .pitch-info h3 { margin:0 0 7px; font-size:18px; }
+    .pitch-info p { margin:0; color:var(--muted); font-size:13px; }
+    .price { color:var(--green-dark); font-weight:800; margin-top:12px; }
+    .booking-layout { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    .panel { background:var(--surface); border:1px solid var(--line); border-radius:17px; padding:22px; box-shadow:var(--shadow); }
+    label { display:block; font-size:13px; font-weight:700; margin:0 0 8px; }
+    input, select { width:100%; border:1px solid #dce5de; border-radius:10px; padding:12px; font:inherit; color:var(--text); background:white; outline:none; }
+    input:focus, select:focus { border-color:var(--green); box-shadow:0 0 0 3px #16834b18; }
+    .field { margin-bottom:16px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    button { border:0; border-radius:10px; padding:13px 18px; font:inherit; font-weight:700; cursor:pointer; transition:.18s; }
+    .primary { background:var(--green); color:white; width:100%; }
+    .primary:hover { background:var(--green-dark); transform:translateY(-1px); }
+    .hint { font-size:12px; color:var(--muted); line-height:1.7; margin:12px 0 0; }
+    .booking-list { display:flex; flex-direction:column; gap:10px; margin-top:17px; }
+    .booking { border:1px solid var(--line); border-radius:12px; padding:13px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .booking strong { display:block; font-size:14px; margin-bottom:5px; }
+    .booking small { color:var(--muted); line-height:1.7; }
+    .cancel { background:#fff0f0; color:var(--red); padding:9px 11px; font-size:12px; white-space:nowrap; }
+    .empty { text-align:center; color:var(--muted); padding:30px 10px; border:1px dashed #d8e2da; border-radius:12px; font-size:14px; }
+    .notice { display:none; border-radius:10px; padding:12px; margin-bottom:15px; font-size:13px; line-height:1.6; }
+    .notice.success { display:block; background:#eaf7ef; color:#12643a; }
+    .notice.error { display:block; background:#fff0f0; color:#a52c2c; }
+    footer { text-align:center; color:var(--muted); padding:20px; font-size:12px; }
+    @media(max-width:760px) { .pitches {grid-template-columns:1fr;} .booking-layout {grid-template-columns:1fr;} .hero {padding:34px 0 28px;} .section-title {align-items:start; flex-direction:column;} }
+    @media(max-width:420px) { .form-grid {grid-template-columns:1fr;} .panel {padding:17px;} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">ملاعب<span>نا</span></div>
+    <small>احجز ملعبك بسهولة ⚽</small>
+  </div>
+  <div class="hero">
+    <h1>الملعب الذي تريده،<br>في الوقت الذي يناسبك.</h1>
+    <p>اختر أحد ملاعبنا الثلاثة، حدّد التاريخ والوقت، وأكّد حجزك خلال ثوانٍ.</p>
+  </div>
+</header>
+
+<main>
+  <div class="section-title">
+    <div><h2>ملاعبنا</h2><div class="sub">ثلاثة ملاعب جاهزة لاستقبالكم</div></div>
+  </div>
+  <section class="pitches" aria-label="الملاعب">
+    <article class="pitch"><div class="pitch-art"><span class="ball">⚽</span></div><div class="pitch-info"><h3>الملعب الأول</h3><p>عشب اصطناعي • إنارة ليلية</p><div class="price">2000 دج / الساعة</div></div></article>
+    <article class="pitch"><div class="pitch-art"><span class="ball">⚽</span></div><div class="pitch-info"><h3>الملعب الثاني</h3><p>عشب اصطناعي • مساحة واسعة</p><div class="price">2500 دج / الساعة</div></div></article>
+    <article class="pitch"><div class="pitch-art"><span class="ball">⚽</span></div><div class="pitch-info"><h3>الملعب الثالث</h3><p>عشب اصطناعي • مرافق مريحة</p><div class="price">3000 دج / الساعة</div></div></article>
+  </section>
+
+  <div class="section-title"><div><h2>احجز موعدك</h2><div class="sub">املأ المعلومات التالية لإضافة حجز جديد</div></div></div>
+  <section class="booking-layout">
+    <form class="panel" id="booking-form">
+      <div id="notice" class="notice" role="status"></div>
+      <div class="field"><label for="customer">الاسم الكامل</label><input id="customer" type="text" placeholder="اكتب اسمك" maxlength="60" required></div>
+      <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" type="tel" placeholder="مثال: 0550123456" maxlength="20" required></div>
+      <div class="field"><label for="pitch">اختر الملعب</label><select id="pitch" required><option value="1">الملعب الأول — 2000 دج / ساعة</option><option value="2">الملعب الثاني — 2500 دج / ساعة</option><option value="3">الملعب الثالث — 3000 دج / ساعة</option></select></div>
+      <div class="form-grid">
+        <div class="field"><label for="date">تاريخ الحجز</label><input id="date" type="date" required></div>
+        <div class="field"><label for="time">وقت البداية</label><select id="time" required></select></div>
+      </div>
+      <button class="primary" type="submit">تأكيد الحجز</button>
+      <p class="hint">مدة الحجز ساعة واحدة. لا يمكن حجز الملعب نفسه في الوقت ذاته مرتين. هذا نموذج تجريبي يحفظ الحجوزات على هذا الجهاز فقط.</p>
+    </form>
+
+    <div class="panel">
+      <h2>الحجوزات الحالية</h2>
+      <div class="sub">ستظهر هنا الحجوزات المسجلة على هذا الجهاز.</div>
+      <div class="booking-list" id="booking-list"></div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 ملاعبنا — نظام حجز تجريبي للملاعب</footer>
+
+<script>
+  const prices = { "1": 2000, "2": 2500, "3": 3000 };
+  const form = document.querySelector("#booking-form");
+  const dateInput = document.querySelector("#date");
+  const timeSelect = document.querySelector("#time");
+  const notice = document.querySelector("#notice");
+  const list = document.querySelector("#booking-list");
+  const today = new Date();
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+  dateInput.min = localToday;
+  dateInput.value = localToday;
+
+  for (let hour = 8; hour < 24; hour++) {
+    const option = document.createElement("option");
+    option.value = String(hour).padStart(2, "0") + ":00";
+    option.textContent = option.value;
+    timeSelect.appendChild(option);
+  }
+
+  function getBookings() {
+    try { return JSON.parse(localStorage.getItem("mal3abna-bookings")) || []; }
+    catch { return []; }
+  }
+  function saveBookings(bookings) {
+    localStorage.setItem("mal3abna-bookings", JSON.stringify(bookings));
+  }
+  function showNotice(message, type) {
+    notice.textContent = message;
+    notice.className = "notice " + type;
+  }
+  function renderBookings() {
+    const bookings = getBookings().sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+    list.innerHTML = "";
+    if (!bookings.length) {
+      list.innerHTML = '<div class="empty">لا توجد حجوزات حتى الآن.<br>أضف أول حجز من النموذج.</div>';
+      return;
+    }
+    bookings.forEach(booking => {
+      const item = document.createElement("div");
+      item.className = "booking";
+      const details = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = booking.name + " — الملعب " + booking.pitch;
+      const info = document.createElement("small");
+      info.textContent = booking.date + " | " + booking.time + " | " + prices[booking.pitch] + " دج";
+      details.append(title, info);
+      const cancel = document.createElement("button");
+      cancel.className = "cancel";
+      cancel.type = "button";
+      cancel.textContent = "إلغاء";
+      cancel.addEventListener("click", () => {
+        saveBookings(getBookings().filter(b => b.id !== booking.id));
+        renderBookings();
+      });
+      item.append(details, cancel);
+      list.appendChild(item);
+    });
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = document.querySelector("#customer").value.trim();
+    const phone = document.querySelector("#phone").value.trim();
+    const pitch = document.querySelector("#pitch").value;
+    const date = dateInput.value;
+    const time = timeSelect.value;
+    if (!name || !phone || !date || !time) {
+      showNotice("يرجى ملء جميع الحقول.", "error");
+      return;
+    }
+    if (date < localToday) {
+      showNotice("لا يمكن الحجز في تاريخ مضى.", "error");
+      return;
+    }
+    const chosenDateTime = new Date(date + "T" + time);
+    if (chosenDateTime < new Date()) {
+      showNotice("هذا الوقت قد مضى. اختر وقتاً آخر.", "error");
+      return;
+    }
+    const bookings = getBookings();
+    const conflict = bookings.some(b => b.pitch === pitch && b.date === date && b.time === time);
+    if (conflict) {
+      showNotice("هذا الملعب محجوز في هذا الوقت. اختر وقتاً آخر أو ملعباً مختلفاً.", "error");
+      return;
+    }
+    bookings.push({ id: Date.now().toString(), name, phone, pitch, date, time });
+    saveBookings(bookings);
+    renderBookings();
+    showNotice("تم تسجيل الحجز بنجاح! ⚽", "success");
+    form.reset();
+    dateInput.value = localToday;
+  });
+
+  renderBookings();
+</script>
+</body>
+</html>
